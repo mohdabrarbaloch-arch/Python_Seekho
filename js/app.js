@@ -1820,7 +1820,7 @@ function renderChapterQuiz(ch, idx) {
   let html = '';
 
   // ── Status banner (shown on completed chapters) ─────────────────
-  if (isCompleted && best) {
+  if (best) {
     if (isPractice) {
       html += `
         <div class="flex items-center gap-2 px-3 py-2 rounded-xl mb-2 text-xs font-semibold"
@@ -1907,6 +1907,10 @@ function renderChapterQuiz(ch, idx) {
         <button class="btn btn-primary btn-wide font-bold" onclick="completeChapterAction(${idx})">
           ${idx < chaptersData.length - 1? ' Agla Chapter Shuru Karo →': ' Certificate Hasil Karo! '}
         </button>
+        ${best ? `<button class="btn btn-outline btn-sm mt-3 gap-1 font-bold" onclick="startRetakeMode(${idx})">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+          Retry Quiz
+        </button>` : ''}
       </div>`;
   } else {
     html += `
