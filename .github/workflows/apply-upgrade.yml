@@ -1,0 +1,41 @@
+name: Apply upgrade
+
+on:
+  push:
+    paths:
+      - '.github/scripts/upgrade.py'
+      - '.github/workflows/apply-upgrade.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run upgrade script
+        run: python3 .github/scripts/upgrade.py
+      - name: Verify JS syntax
+        run: |
+          node -e "
+          const fs=require('fs');
+          const s=fs.readFileSync('index.html','utf8');
+          const re=/<script(?![^>]*src)[^>]*>([\s\S]*?)<\/script>/g;
+          let m,i=0,bad=0;
+          while((m=re.exec(s))){i++;try{new Function(m[1])}catch(e){console.log('ERR',i,e.message);bad++}}
+          console.log('inline scripts',i,'bad',bad);
+          if(bad)process.exit(1);
+          "
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "feat: remove emojis, add SVG icons, meta tags and favicon"
+          git push
