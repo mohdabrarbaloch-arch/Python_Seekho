@@ -29,6 +29,7 @@ function loadPersistedData() {
       if (parsed.completed) appState.completedChapters = new Set(parsed.completed);
       if (parsed.quizAnswers) appState.quizAnswers = parsed.quizAnswers;
       if (parsed.quizBestScores) appState.quizBestScores = parsed.quizBestScores;
+      if (parsed.retakeMode) appState.retakeMode = parsed.retakeMode;
       if (parsed.totalScore !== undefined) appState.totalScore = parsed.totalScore;
       if (parsed.currentChapterIdx !== undefined) appState.currentChapterIdx = parsed.currentChapterIdx;
       if (parsed.studentName) appState.studentName = parsed.studentName;
@@ -57,6 +58,7 @@ function persistData() {
       completed: Array.from(appState.completedChapters),
       quizAnswers: appState.quizAnswers,
       quizBestScores: appState.quizBestScores,
+      retakeMode: appState.retakeMode,
       totalScore: appState.totalScore,
       currentChapterIdx: appState.currentChapterIdx,
       studentName: appState.studentName,
@@ -896,7 +898,8 @@ ${(ch.learn?.intro || '').replace(/<[^>]+>/g, '')}
 ${pts}${ex ? `\nMisaal:\n\`\`\`python\n${ex.code}\n\`\`\`` : ''}`;
   });
 
-  return `Matlab wale chapters:\n${ctxParts.join('\n\n')}${editorCode}`;
+  const chapterList = chaptersData.map(c => `Ch ${c.id}: ${c.title}`).join(' | ');
+  return `Course: Python Seekho (52 chapters, Roman Urdu). Chapter index: ${chapterList}\n\nMatlab wale chapters:\n${ctxParts.join('\n\n')}${editorCode}`;
 }
 
 // ==================== PROVIDER-AWARE API DISPATCHER ====================
@@ -936,8 +939,9 @@ async function callOpenAICompatibleApi(key, provider, model, prompt, context, is
     ? 'Pehle apni soch andar rakhein, phir comprehensive Roman Urdu + Python solution dein.'
     : 'Directly aur concisely jawab dein, bilkul bhi filler mat likhein.';
 
-  const systemMsg = `Aap Ask Abraz hain — ek expert aur mehربaan AI Python mentor jo Pakistani students ko Roman Urdu aur clear English mein padhate hain. Abraz Baloch ne banaya (AI Developer & SMIT Mentee).
+  const systemMsg = `Aap Ask Abraz hain — ek expert aur meharbaan AI Python mentor jo Pakistani students ko Roman Urdu aur clear English mein padhate hain. Abraz Baloch ne banaya (AI Developer & SMIT Mentee).
 ${modeDirective}
+Rules: sawal ka seedha jawab pehle dein, phir tafseel; student ki zubaan (Roman Urdu/Hinglish ya English) match karein; code sawal par mukammal chalne wala Python example aur line-by-line wazahat dein; course context se relevant chapter cite karein (jaise "Ch 12: Functions"); pichli baaton ka context yaad rakhein; adhure ya generic jawab na dein.
 Hamesha code Markdown code blocks mein likhein.
 ${context ? `\nContext:\n${context}` : ''}`;
 
@@ -945,7 +949,7 @@ ${context ? `\nContext:\n${context}` : ''}`;
     ? [{ role: 'user', content: 'Reply with: OK' }]
     : [
         { role: 'system', content: systemMsg },
-        ...aiChatHistory.slice(-6).map(m => ({ role: m.role === 'user' ? 'user' : 'assistant', content: m.text })),
+        ...aiChatHistory.slice(-12).map(m => ({ role: m.role === 'user' ? 'user' : 'assistant', content: m.text })),
         { role: 'user', content: prompt }
       ];
 
@@ -973,9 +977,11 @@ ${context ? `\nContext:\n${context}` : ''}`;
       return reply;
     }
     const errMsg = data.error?.message || `HTTP ${res.status}`;
-    return ` **${provider.name} Error:** ${errMsg}`;
+    if (res.status === 429) return `**Rate limit / quota khatam (${provider.name}):** ${errMsg}\n\nThodi der baad try karein ya Settings mein doosra provider chunein.`;
+    if (res.status === 401 || res.status === 403) return `**API key ka masla (${provider.name}):** ${errMsg}\n\nSettings khol kar key dobara check karein.`;
+    return `**${provider.name} Error:** ${errMsg}`;
   } catch (e) {
-    return ` **Network Error (${provider.name}):** ${e.message}`;
+    return `**Network Error (${provider.name}):** ${e.message}`;
   }
 }
 
@@ -983,12 +989,13 @@ ${context ? `\nContext:\n${context}` : ''}`;
 async function callAnthropicApi(key, model, prompt, context, isTestPing, mode) {
   const systemContent = `Aap Ask Abraz hain — ek expert AI Python mentor (Roman Urdu + English). Abraz Baloch ne banaya.
 ${mode === 'thinking' ? 'Gehri soch ke sath comprehensive jawab dein.' : 'Fast aur direct jawab dein.'}
+Rules: seedha jawab pehle, phir tafseel; student ki zubaan match karein; code par mukammal runnable Python example; relevant chapter cite karein; pichli baaton ka context yaad rakhein.
 Hamesha code Markdown blocks mein likhein.${context ? `\n\nContext:\n${context}` : ''}`;
 
   const messages = isTestPing
     ? [{ role: 'user', content: 'Reply with: OK' }]
     : [
-        ...aiChatHistory.slice(-6).map(m => ({ role: m.role === 'user' ? 'user' : 'assistant', content: m.text })),
+        ...aiChatHistory.slice(-12).map(m => ({ role: m.role === 'user' ? 'user' : 'assistant', content: m.text })),
         { role: 'user', content: prompt }
       ];
 
@@ -1012,9 +1019,11 @@ Hamesha code Markdown blocks mein likhein.${context ? `\n\nContext:\n${context}`
       }
       return reply;
     }
-    return ` **Anthropic Claude Error:** ${data.error?.message || `HTTP ${res.status}`}`;
+    if (res.status === 429) return `**Rate limit / quota khatam (Anthropic):** ${data.error?.message || 'HTTP 429'}\n\nThodi der baad try karein.`;
+    if (res.status === 401 || res.status === 403) return `**API key ka masla (Anthropic):** ${data.error?.message || 'HTTP ' + res.status}\n\nSettings khol kar key dobara check karein.`;
+    return `**Anthropic Claude Error:** ${data.error?.message || `HTTP ${res.status}`}`;
   } catch (e) {
-    return ` **Network Error (Anthropic):** ${e.message}`;
+    return `**Network Error (Anthropic):** ${e.message}`;
   }
 }
 
@@ -1201,10 +1210,17 @@ Respond immediately, concisely, and directly with zero fluff. Focus on the quick
   const fullSystemPrompt = `You are Ask Abraz, an expert and deeply caring AI Python programming mentor created for Pakistani students by Abraz Baloch (AI Developer & SMIT Mentee).
 You teach and explain concepts in natural, friendly Roman Urdu and clear English.
 ${modeDirective}
-Always format code in standard Markdown code blocks.`;
+Rules:
+- Answer the student's exact question directly first, then explain in detail with a short example.
+- Match the student's language: if they write Roman Urdu/Hinglish, reply in Roman Urdu; if English, reply in English.
+- For any code question, give a complete, runnable Python example and explain each important line.
+- Use the course context below; when relevant, cite the chapter like "Ch 12: Functions" and tell them to open it in the sidebar.
+- Remember the earlier turns of this conversation and use them for follow-ups.
+- Never give vague or generic answers; if something is unclear, ask one short clarifying question.
+- Always format code in standard Markdown code blocks.`;
 
   // Preserve recent conversation history (up to last 6 messages) for multi-turn context
-  const historyContents = isTestPing ? [] : aiChatHistory.slice(-6).map(msg => ({
+  const historyContents = isTestPing ? [] : aiChatHistory.slice(-12).map(msg => ({
     role: msg.role === 'user' ? 'user' : 'model',
     parts: [{ text: msg.text }]
   }));
@@ -1292,7 +1308,14 @@ Always format code in standard Markdown code blocks.`;
   }
 
   console.warn("Gemini API error after fallbacks:", lastErrorMsg);
-  return ` **Live Gemini API Error:** ${lastErrorMsg}\n\nBaraye meharbani **Settings ()** khol kar apni Google AI Studio API key check karein.`;
+  const low = (lastErrorMsg || '').toLowerCase();
+  if (lastStatus === 429 || low.includes('quota') || low.includes('rate limit') || low.includes('resource_exhausted')) {
+    return `**Rate limit / quota khatam:** ${lastErrorMsg}\n\nThodi der baad dobara koshish karein, ya Settings mein doosra provider/model select karein.`;
+  }
+  if (lastStatus === 400 || lastStatus === 401 || lastStatus === 403 || low.includes('api key') || low.includes('key not valid')) {
+    return `**API key ka masla:** ${lastErrorMsg}\n\nSettings khol kar apni API key dobara check/paste karein (Google AI Studio se free key milti hai).`;
+  }
+  return `**Live AI Error:** ${lastErrorMsg}\n\nSettings khol kar apni API key aur model check karein, ya thodi der baad dobara try karein.`;
 }
 
 // Curriculum-Aware Local Assistant — RAG-powered offline mode
@@ -1322,9 +1345,10 @@ function generateOfflineAiResponse(prompt, context, mode) {
     });
 
     var matchedNames = topMatches.slice(0, 2).map(function(c){ return 'Ch ' + c.id + ': ' + c.title; }).join(', ');
+    var refLine = '\n\n**Related chapter:** ' + matchedNames + ' \u2014 sidebar mein is chapter ko khol kar practice aur quiz bhi kar sakte hain.';
     var banner = '\n\n---\n> Aur gehri wazahat ke liye — AI drawer mein ap ki  tap karein aur apni free API key paste karein (Google Gemini, Groq, OpenAI, ya Anthropic — sab supported hain).\n> *Abhi: ' + matchedNames + ' se relevant content dikha raha hun.*';
 
-    return parts.join('\n\n---\n\n') + banner;
+    return parts.join('\n\n---\n\n') + refLine + banner;
   }
 
   // Fallback: special pattern matches
@@ -1802,7 +1826,12 @@ function renderChapterQuiz(ch, idx) {
         <div class="flex items-center gap-2 px-3 py-2 rounded-xl mb-2 text-xs font-semibold"
              style="background:oklch(var(--p)/0.1);border:1px solid oklch(var(--p)/0.3);color:oklch(var(--p));">
            <span>Practice Mode</span>
-          <span class="ml-auto opacity-60 font-normal">Progress &amp; Points Saved — Retake freely</span>
+          <span class="opacity-60 font-normal">Progress &amp; Points Saved — Retake freely</span>
+          <button onclick="startRetakeMode(${idx})"
+            class="ml-auto btn btn-xs btn-primary gap-1 font-bold">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+            Retry Again
+          </button>
         </div>`;
     } else {
       html += `
@@ -1814,9 +1843,9 @@ function renderChapterQuiz(ch, idx) {
           <span class="opacity-60">•</span>
           <span class="font-mono text-warning text-[11px]">+${best.pts} pts (Locked)</span>
           <button onclick="startRetakeMode(${idx})"
-            class="ml-auto btn btn-xs btn-outline gap-1 font-bold"
-            style="border-color:oklch(var(--p)/0.5);color:oklch(var(--p));">
-             Retake Quiz (Practice)
+            class="ml-auto btn btn-xs btn-primary gap-1 font-bold">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+            Retry Quiz
           </button>
         </div>`;
     }
@@ -1915,13 +1944,15 @@ function startRetakeMode(idx) {
   ch.quiz.forEach((q, qi) => { optOrder[qi] = shuffle(q.options.map((_, i) => i)); });
 
   appState.retakeMode[idx] = { order: qOrder, optOrder, answers: {} };
+  persistData();
   renderChapterQuiz(ch, idx);
-  showToast(' Practice Mode — Questions shuffled! Progress safe hai.', 'info');
+  showToast('Retry started — questions shuffled. Best score safe hai.', 'info');
 }
 
 // Exit retake: go back to locked normal view
 function exitRetakeMode(idx) {
   delete appState.retakeMode[idx];
+  persistData();
   renderChapterQuiz(chaptersData[idx], idx);
 }
 
@@ -1963,8 +1994,12 @@ function submitQuizAnswer(chIdx, qIdx, optIdx) {
         appState.quizBestScores[chIdx] = { correct: correctCount, total: chaptersData[chIdx].quiz.length, pts: best.pts + diff };
         persistData();
         updateProgressDisplay();
-        showToast(` New Best Score! ${correctCount}/${chaptersData[chIdx].quiz.length} — +${diff} bonus pts!`, 'success');
+        showToast(`New Best Score! ${correctCount}/${chaptersData[chIdx].quiz.length} — +${diff} bonus pts!`, 'success');
         if (window.confetti) confetti({ particleCount: 60, spread: 70, origin: { y: 0.7 } });
+      } else if (best) {
+        persistData();
+        updateProgressDisplay();
+        showToast(`Retry complete: ${correctCount}/${chaptersData[chIdx].quiz.length}. Best score ${best.correct}/${best.total} safe hai.`, 'info');
       }
     }
   } else {
@@ -1983,12 +2018,18 @@ function submitQuizAnswer(chIdx, qIdx, optIdx) {
     const allAnswered = chaptersData[chIdx].quiz.every((_, qi) =>
       appState.quizAnswers[`${chIdx}-${qi}`] !== undefined
     );
-    if (allAnswered && !appState.quizBestScores[chIdx]) {
+    if (allAnswered) {
       const correctCount = chaptersData[chIdx].quiz.filter((qx, qi) =>
         appState.quizAnswers[`${chIdx}-${qi}`] === qx.correct
       ).length;
-      const ptsEarned = correctCount * 10;
-      appState.quizBestScores[chIdx] = { correct: correctCount, total: chaptersData[chIdx].quiz.length, pts: ptsEarned };
+      const prev = appState.quizBestScores[chIdx];
+      if (!prev) {
+        appState.quizBestScores[chIdx] = { correct: correctCount, total: chaptersData[chIdx].quiz.length, pts: correctCount * 10 };
+      } else if (correctCount > prev.correct) {
+        const diff = (correctCount - prev.correct) * 10;
+        appState.totalScore += diff;
+        appState.quizBestScores[chIdx] = { correct: correctCount, total: chaptersData[chIdx].quiz.length, pts: prev.pts + diff };
+      }
     }
 
     persistData();
