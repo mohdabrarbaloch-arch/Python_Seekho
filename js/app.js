@@ -820,7 +820,7 @@ function getProviderModel(provider, mode) {
 }
 
 // ==================== RAG ENGINE ====================
-// Build a lightweight in-memory keyword index across all 52 chapters
+// Build a lightweight in-memory keyword index across all 48 chapters
 // Called once after chaptersData is available (see initRagIndex())
 let _ragIndex = null;
 
@@ -899,7 +899,7 @@ ${pts}${ex ? `\nMisaal:\n\`\`\`python\n${ex.code}\n\`\`\`` : ''}`;
   });
 
   const chapterList = chaptersData.map(c => `Ch ${c.id}: ${c.title}`).join(' | ');
-  return `Course: Python Seekho (52 chapters, Roman Urdu). Chapter index: ${chapterList}\n\nMatlab wale chapters:\n${ctxParts.join('\n\n')}${editorCode}`;
+  return `Course: Python Seekho (48 chapters, Roman Urdu). Chapter index: ${chapterList}\n\nMatlab wale chapters:\n${ctxParts.join('\n\n')}${editorCode}`;
 }
 
 // ==================== PROVIDER-AWARE API DISPATCHER ====================
@@ -1362,7 +1362,7 @@ function generateOfflineAiResponse(prompt, context, mode) {
 
   // Generic no-match response (clean Roman Urdu, no Devanagari)
   var shortQ = prompt.length > 60 ? prompt.slice(0, 60) + '...' : prompt;
-  return '### "' + shortQ + '"\n\nIs topic ka mujhe seedha match nahi mila course ke 52 chapters mein.\n\nAap ye try karein:\n- **Keyword aur short karo** (jaise: *"list slicing"*, *"for loop"*, *"oop"*)\n- **Chapter sidebar** mein directly dhoondein\n\n---\n> **Live AI jawab ke liye:** AI drawer mein  click karein aur apni free API key paste karein.\n> Google AI Studio (Gemini), Groq, OpenAI aur Anthropic — sab support karte hain.';
+  return '### "' + shortQ + '"\n\nIs topic ka mujhe seedha match nahi mila course ke 48 chapters mein.\n\nAap ye try karein:\n- **Keyword aur short karo** (jaise: *"list slicing"*, *"for loop"*, *"oop"*)\n- **Chapter sidebar** mein directly dhoondein\n\n---\n> **Live AI jawab ke liye:** AI drawer mein  click karein aur apni free API key paste karein.\n> Google AI Studio (Gemini), Groq, OpenAI aur Anthropic — sab support karte hain.';
 }
 
 function appendAiMessage(containerId, role, text, modeUsed = null) {
@@ -2077,7 +2077,7 @@ function completeChapterAction(idx) {
 // ==================== CERTIFICATE ELIGIBILITY GATE ====================
 
 function isEligibleForCertificate() {
-  const total = chaptersData.length; // 52
+  const total = chaptersData.length; // 48
 
   // Rule 1: All chapters completed
   if (appState.completedChapters.size < total) return false;
@@ -2197,7 +2197,7 @@ function updateCertLockUI() {
       pg.innerHTML = `
         <div style="font-size:0.72rem;font-weight:700;color:#DC2626;margin-bottom:6px;display:flex;align-items:center;gap:6px;">
            Certificate Locked
-          <span style="font-weight:400;opacity:.7;">— Complete all 52 chapters & quizzes to unlock</span>
+          <span style="font-weight:400;opacity:.7;">— Complete all 48 chapters & quizzes to unlock</span>
         </div>
         <div style="display:flex;flex-direction:column;gap:5px;">
           <!-- Chapters bar -->
@@ -2228,7 +2228,7 @@ function updateCertLockUI() {
 async function downloadCertificatePDF() {
   // ── HARD ELIGIBILITY GUARD (anti-bypass) ──────────────────────────
   if (!isEligibleForCertificate()) {
-    showToast(' Access Denied: Pehle tamam 52 chapters aur quizzes mukammal karein!', 'error');
+    showToast(' Access Denied: Pehle tamam 48 chapters aur quizzes mukammal karein!', 'error');
     return;
   }
 
