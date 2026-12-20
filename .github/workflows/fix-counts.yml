@@ -1,0 +1,39 @@
+name: Fix chapter count labels
+
+on:
+  push:
+    paths:
+      - '.github/workflows/fix-counts.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fix 52 -> 48 labels
+        run: |
+          python3 - <<'PY'
+          import re
+          for f in ['index.html', 'js/app.js']:
+              s = open(f, encoding='utf-8').read()
+              s = s.replace('52 Chapters', '48 Chapters')
+              s = s.replace('52 chapters', '48 chapters')
+              s = s.replace('52 Lessons', '48 Lessons')
+              s = s.replace('0 / 52', '0 / 48')
+              s = s.replace('max="52"', 'max="48"')
+              s = s.replace('// 52', '// 48')
+              open(f, 'w', encoding='utf-8').write(s)
+          print('labels fixed')
+          PY
+          node --check js/app.js
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html js/app.js
+          git commit -m "fix: chapter count labels match 48 chapters in data" || echo "nothing"
+          git push
