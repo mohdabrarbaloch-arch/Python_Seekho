@@ -21,15 +21,14 @@
 <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css" rel="stylesheet" type="text/css" />
 <script src="https://cdn.tailwindcss.com/3.4.17"></script>
 <!-- Marked.js for Markdown rendering -->
-<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js" defer></script>
 <!-- html2pdf.js for direct PDF download -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
 <!-- Google Fonts: UnifrakturMaguntia (blackletter) + Dancing Script (handwritten) -->
 <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
 <!-- Canvas Confetti -->
-<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
 <!-- Pyodide Python 3 WASM Runtime -->
-<script src="https://cdn.jsdelivr.net/pyodide/v0.26.2/full/pyodide.js"></script>
 
 <style>
   * { box-sizing: border-box; }
@@ -1114,7 +1113,7 @@
         <!-- Points row -->
         <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border-radius:10px;background:oklch(var(--b3)/0.5);margin-bottom:8px;">
           <span style="font-weight:600;opacity:0.75;">Total Points</span>
-          <span id="pop-pts" style="font-weight:900;font-family:ui-monospace,monospace;color:oklch(var(--wa));"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-2px"><path d="M12 2l3 6.5 7 .9-5 4.8 1.2 7-6.2-3.4L5.8 21 7 14.2 2 9.4l7-.9z"/></svg> 0 pts</span>
+          <span id="pop-pts" style="font-weight:900;font-family:ui-monospace,monospace;color:oklch(var(--wa));"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-2px"><path d="M12 2l3 6.5 7 .9-5 4.8 1.2 7-6.2-3.4L5.8 21 7 14.2 2 9.4l7-.9z"/></svg><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-2px"><path d="M12 2l3 6.5 7 .9-5 4.8 1.2 7-6.2-3.4L5.8 21 7 14.2 2 9.4l7-.9z"/></svg> 0 pts</span>
         </div>
         <!-- Rank badge -->
         <div style="display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;background:oklch(var(--p)/0.1);border:1px solid oklch(var(--p)/0.2);">
@@ -1992,6 +1991,15 @@ async function initPyodideKernel() {
   updateKernelPill('loading', 'Loading Python 3.12...');
   
   try {
+    if (typeof loadPyodide !== 'function') {
+      await new Promise((resolve, reject) => {
+        const sc = document.createElement('script');
+        sc.src = 'https://cdn.jsdelivr.net/pyodide/v0.26.2/full/pyodide.js';
+        sc.onload = resolve;
+        sc.onerror = () => reject(new Error('Pyodide script failed to load'));
+        document.head.appendChild(sc);
+      });
+    }
     if (typeof loadPyodide === 'function') {
       pyodideInstance = await loadPyodide({
         indexURL: "https://cdn.jsdelivr.net/pyodide/v0.26.2/full/"
