@@ -1,0 +1,28 @@
+name: Apply day3 patch
+
+on:
+  push:
+    paths:
+      - '.github/workflows/apply-day3.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply patch
+        run: |
+          python3 tools/patch_day3.py
+          cat tools/ui_polish.css >> css/styles.css
+          node --check js/app.js
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add js/app.js css/styles.css
+          git commit -m "feat: quiz retry, smarter AI mentor, premium UI polish" || echo "nothing"
+          git push
