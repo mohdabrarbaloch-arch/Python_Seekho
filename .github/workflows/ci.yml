@@ -30,13 +30,20 @@ jobs:
           console.log('checked',files.length,'js files and',i,'inline scripts');
           if(bad){process.exit(1)}
           "
-      - name: Check HTML structure
+      - name: Check HTML structure and modular assets
         run: |
           python3 - <<'PY'
-          import re
+          import re, os
           s=open('index.html',encoding='utf-8').read()
           assert '<!DOCTYPE html>' in s, 'missing doctype'
           assert '</html>' in s, 'missing closing html'
-          assert 'chaptersData' in s, 'missing chaptersData'
-          print('html ok, bytes:', len(s))
+          assert 'css/styles.css' in s, 'missing stylesheet link'
+          assert 'js/data.js' in s, 'missing data.js script'
+          assert 'js/app.js' in s, 'missing app.js script'
+          assert os.path.exists('js/data.js'), 'js/data.js missing'
+          assert os.path.exists('js/app.js'), 'js/app.js missing'
+          assert os.path.exists('css/styles.css'), 'css/styles.css missing'
+          d=open('js/data.js',encoding='utf-8').read()
+          assert 'chaptersData' in d, 'missing chaptersData in js/data.js'
+          print('html ok, bytes:', len(s), '| data.js bytes:', len(d))
           PY
