@@ -20,7 +20,7 @@ jobs:
           python-version: '3.11'
       - name: Run patch scripts
         run: |
-          for f in .github/scripts/upgrade.py .github/scripts/patch_perf.py; do
+          for f in .github/scripts/upgrade.py .github/scripts/patch_perf.py .github/scripts/add_lessons.py .github/scripts/build_structure.py; do
             if [ -f "$f" ]; then echo "== $f"; python3 "$f"; fi
           done
       - name: Verify JS syntax
@@ -38,7 +38,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html
+          git add -A
           if git diff --cached --quiet; then echo "no changes"; exit 0; fi
-          git commit -m "perf: lazy-load Pyodide and defer non-critical CDN scripts"
+          git commit -m "feat: add assets/ and lessons/ folders, extra lessons"
           git push
