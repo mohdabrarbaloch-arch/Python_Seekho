@@ -1,0 +1,290 @@
+[
+  {
+    "id": 1,
+    "title": "print() Command",
+    "tier": "Tier 1:  Bunyadi Foundations",
+    "file": "lessons/01-print-command.md"
+  },
+  {
+    "id": 2,
+    "title": "Variables for Strings",
+    "tier": "Tier 1:  Bunyadi Foundations",
+    "file": "lessons/02-variables-for-strings.md"
+  },
+  {
+    "id": 3,
+    "title": "Variables for Numbers",
+    "tier": "Tier 1:  Bunyadi Foundations",
+    "file": "lessons/03-variables-for-numbers.md"
+  },
+  {
+    "id": 4,
+    "title": "Math Expressions",
+    "tier": "Tier 1:  Bunyadi Foundations",
+    "file": "lessons/04-math-expressions.md"
+  },
+  {
+    "id": 5,
+    "title": "Variable Naming Rules",
+    "tier": "Tier 1:  Bunyadi Foundations",
+    "file": "lessons/05-variable-naming-rules.md"
+  },
+  {
+    "id": 6,
+    "title": "Unfamiliar Operators",
+    "tier": "Tier 1:  Bunyadi Foundations",
+    "file": "lessons/06-unfamiliar-operators.md"
+  },
+  {
+    "id": 7,
+    "title": "Eliminating Ambiguity",
+    "tier": "Tier 1:  Bunyadi Foundations",
+    "file": "lessons/07-eliminating-ambiguity.md"
+  },
+  {
+    "id": 8,
+    "title": "Concatenating Strings & f-Strings",
+    "tier": "Tier 1:  Bunyadi Foundations",
+    "file": "lessons/08-concatenating-strings-f-strings.md"
+  },
+  {
+    "id": 9,
+    "title": "if Statements",
+    "tier": "Tier 2:  Logic & Control Flow",
+    "file": "lessons/09-if-statements.md"
+  },
+  {
+    "id": 10,
+    "title": "Comparison Operators",
+    "tier": "Tier 2:  Logic & Control Flow",
+    "file": "lessons/10-comparison-operators.md"
+  },
+  {
+    "id": 11,
+    "title": "else aur elif Statements",
+    "tier": "Tier 2:  Logic & Control Flow",
+    "file": "lessons/11-else-aur-elif-statements.md"
+  },
+  {
+    "id": 12,
+    "title": "Testing Sets of Conditions",
+    "tier": "Tier 2:  Logic & Control Flow",
+    "file": "lessons/12-testing-sets-of-conditions.md"
+  },
+  {
+    "id": 13,
+    "title": "Nested if Statements",
+    "tier": "Tier 2:  Logic & Control Flow",
+    "file": "lessons/13-nested-if-statements.md"
+  },
+  {
+    "id": 14,
+    "title": "Comments & Docstrings",
+    "tier": "Tier 2:  Logic & Control Flow",
+    "file": "lessons/14-comments-docstrings.md"
+  },
+  {
+    "id": 15,
+    "title": "Lists Introduction",
+    "tier": "Tier 3:  Sequences & Collections",
+    "file": "lessons/15-lists-introduction.md"
+  },
+  {
+    "id": 16,
+    "title": "Lists: Adding & Changing Elements",
+    "tier": "Tier 3:  Sequences & Collections",
+    "file": "lessons/16-lists-adding-changing-elements.md"
+  },
+  {
+    "id": 17,
+    "title": "Lists: Slicing",
+    "tier": "Tier 3:  Sequences & Collections",
+    "file": "lessons/17-lists-slicing.md"
+  },
+  {
+    "id": 18,
+    "title": "Lists: Deleting & Removing",
+    "tier": "Tier 3:  Sequences & Collections",
+    "file": "lessons/18-lists-deleting-removing.md"
+  },
+  {
+    "id": 19,
+    "title": "Lists: Popping Elements",
+    "tier": "Tier 3:  Sequences & Collections",
+    "file": "lessons/19-lists-popping-elements.md"
+  },
+  {
+    "id": 20,
+    "title": "Tuples",
+    "tier": "Tier 3:  Sequences & Collections",
+    "file": "lessons/20-tuples.md"
+  },
+  {
+    "id": 21,
+    "title": "for Loops & range()",
+    "tier": "Tier 4:  Loops & Interaction",
+    "file": "lessons/21-for-loops-range.md"
+  },
+  {
+    "id": 22,
+    "title": "Nested for Loops",
+    "tier": "Tier 4:  Loops & Interaction",
+    "file": "lessons/22-nested-for-loops.md"
+  },
+  {
+    "id": 23,
+    "title": "User Input & Type Casting",
+    "tier": "Tier 4:  Loops & Interaction",
+    "file": "lessons/23-user-input-type-casting.md"
+  },
+  {
+    "id": 24,
+    "title": "String Methods & Case Conversion",
+    "tier": "Tier 4:  Loops & Interaction",
+    "file": "lessons/24-string-methods-case-conversion.md"
+  },
+  {
+    "id": 25,
+    "title": "while Loops",
+    "tier": "Tier 4:  Loops & Interaction",
+    "file": "lessons/25-while-loops.md"
+  },
+  {
+    "id": 26,
+    "title": "Loop Control: Flags, Break & Continue",
+    "tier": "Tier 4:  Loops & Interaction",
+    "file": "lessons/26-loop-control-flags-break-continue.md"
+  },
+  {
+    "id": 27,
+    "title": "Dictionaries: Basics & Keys",
+    "tier": "Tier 5:  Dictionaries & Data",
+    "file": "lessons/27-dictionaries-basics-keys.md"
+  },
+  {
+    "id": 28,
+    "title": "Dictionaries: Add, Update & Delete",
+    "tier": "Tier 5:  Dictionaries & Data",
+    "file": "lessons/28-dictionaries-add-update-delete.md"
+  },
+  {
+    "id": 29,
+    "title": "Dictionaries: Looping",
+    "tier": "Tier 5:  Dictionaries & Data",
+    "file": "lessons/29-dictionaries-looping.md"
+  },
+  {
+    "id": 30,
+    "title": "Complex Data: List of Dictionaries",
+    "tier": "Tier 5:  Dictionaries & Data",
+    "file": "lessons/30-complex-data-list-of-dictionaries.md"
+  },
+  {
+    "id": 31,
+    "title": "Nested Structures: Dicts in Dicts",
+    "tier": "Tier 5:  Dictionaries & Data",
+    "file": "lessons/31-nested-structures-dicts-in-dicts.md"
+  },
+  {
+    "id": 32,
+    "title": "Functions: Basics & Reusability",
+    "tier": "Tier 6:  Functions & Modern Python",
+    "file": "lessons/32-functions-basics-reusability.md"
+  },
+  {
+    "id": 33,
+    "title": "Parameters & Arguments",
+    "tier": "Tier 6:  Functions & Modern Python",
+    "file": "lessons/33-parameters-arguments.md"
+  },
+  {
+    "id": 34,
+    "title": "Default Parameters",
+    "tier": "Tier 6:  Functions & Modern Python",
+    "file": "lessons/34-default-parameters.md"
+  },
+  {
+    "id": 35,
+    "title": "Arbitrary Arguments: *args & **kwargs",
+    "tier": "Tier 6:  Functions & Modern Python",
+    "file": "lessons/35-arbitrary-arguments-args-kwargs.md"
+  },
+  {
+    "id": 36,
+    "title": "Return Values & First-Class Functions",
+    "tier": "Tier 6:  Functions & Modern Python",
+    "file": "lessons/36-return-values-first-class-functions.md"
+  },
+  {
+    "id": 37,
+    "title": "Scope: Local vs Global Variables",
+    "tier": "Tier 6:  Functions & Modern Python",
+    "file": "lessons/37-scope-local-vs-global-variables.md"
+  },
+  {
+    "id": 38,
+    "title": "List & Dict Comprehensions",
+    "tier": "Tier 6:  Functions & Modern Python",
+    "file": "lessons/38-list-dict-comprehensions.md"
+  },
+  {
+    "id": 39,
+    "title": "Lambda, Map & Filter",
+    "tier": "Tier 6:  Functions & Modern Python",
+    "file": "lessons/39-lambda-map-filter.md"
+  },
+  {
+    "id": 40,
+    "title": "Classes & OOP: __init__",
+    "tier": "Tier 7:  Advanced, OOP & Files",
+    "file": "lessons/40-classes-oop-init.md"
+  },
+  {
+    "id": 41,
+    "title": "Classes: Methods & Behavior",
+    "tier": "Tier 7:  Advanced, OOP & Files",
+    "file": "lessons/41-classes-methods-behavior.md"
+  },
+  {
+    "id": 42,
+    "title": "Classes: Inheritance & super()",
+    "tier": "Tier 7:  Advanced, OOP & Files",
+    "file": "lessons/42-classes-inheritance-super.md"
+  },
+  {
+    "id": 43,
+    "title": "Data Files: Reading & Writing Text",
+    "tier": "Tier 7:  Advanced, OOP & Files",
+    "file": "lessons/43-data-files-reading-writing-text.md"
+  },
+  {
+    "id": 44,
+    "title": "CSV Files: csv.reader & csv.writer",
+    "tier": "Tier 7:  Advanced, OOP & Files",
+    "file": "lessons/44-csv-files-csv-reader-csv-writer.md"
+  },
+  {
+    "id": 45,
+    "title": "JSON Serialization: dump() & load()",
+    "tier": "Tier 7:  Advanced, OOP & Files",
+    "file": "lessons/45-json-serialization-dump-load.md"
+  },
+  {
+    "id": 46,
+    "title": "Exception Handling: try, except, finally",
+    "tier": "Tier 7:  Advanced, OOP & Files",
+    "file": "lessons/46-exception-handling-try-except-finally.md"
+  },
+  {
+    "id": 47,
+    "title": "Generators & Decorators",
+    "tier": "Tier 7:  Advanced, OOP & Files",
+    "file": "lessons/47-generators-decorators.md"
+  },
+  {
+    "id": 48,
+    "title": "Capstone Project: Smart Academy System",
+    "tier": "Tier 7:  Advanced, OOP & Files",
+    "file": "lessons/48-capstone-project-smart-academy-system.md"
+  }
+]
